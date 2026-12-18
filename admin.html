@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Valley — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#fbf6ec; --cream-2:#f3ead9; --brown:#3a1f14; --gold:#c9972b; --gold-dark:#a87a17; --red:#b5241c; --green:#2f6b3a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Poppins',sans-serif; background:var(--cream); color:#4a3b33; padding:20px; }
+  h1,h2,h3 { font-family:'Playfair Display',serif; color:var(--brown); }
+  .wrap { max-width:1200px; margin:auto; }
+
+  /* লগইন */
+  .login-box { max-width:380px; margin:80px auto; background:#fff; padding:30px; border-radius:18px; box-shadow:0 10px 30px rgba(58,31,20,.12); text-align:center; }
+  .login-box input { width:100%; padding:12px; margin:14px 0; border:1.5px solid #e2d5b8; border-radius:12px; font:400 14px 'Poppins'; background:var(--cream); outline:none; }
+  .btn { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff; border:none; padding:11px 22px; border-radius:50px; font:600 14px 'Poppins'; cursor:pointer; transition:.2s; }
+  .btn:hover { opacity:.92; }
+  .btn-outline { background:#fff; color:var(--brown); border:2px solid var(--brown); }
+  .btn-danger { background:var(--red); color:#fff; border:none; }
+  .btn-green { background:var(--green); color:#fff; border:none; }
+  .btn-small { padding:6px 14px; font-size:12px; }
+
+  /* প্যানেল */
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+  .tabs { display:flex; gap:10px; margin-bottom:20px; }
+  .tab-btn { padding:10px 20px; border-radius:50px; border:2px solid var(--brown); background:#fff; color:var(--brown); font:600 14px 'Poppins'; cursor:pointer; transition:.2s; }
+  .tab-btn.active { background:var(--brown); color:#fff; }
+
+  .layout { display:grid; grid-template-columns:1.1fr .9fr; gap:22px; }
+  @media(max-width:900px){ .layout{grid-template-columns:1fr;} }
+
+  .panel { background:#fff; border-radius:18px; padding:22px; box-shadow:0 8px 24px rgba(58,31,20,.09); }
+  .panel h3 { margin-bottom:14px; font-size:20px; }
+  label { display:block; font-size:12.5px; font-weight:600; margin-bottom:10px; color:var(--brown); }
+  input, select, textarea { width:100%; margin-top:4px; padding:10px 12px; border:1.5px solid #e2d5b8; border-radius:10px; font:400 13.5px 'Poppins'; background:var(--cream); outline:none; }
+  textarea { resize:vertical; }
+  .hint { font-size:11px; color:#8a7a6e; font-weight:400; }
+  .form-actions { display:flex; gap:10px; margin-top:12px; }
+
+  .prod-item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px dashed #e5dcc8; }
+  .prod-item img { width:58px; height:58px; object-fit:contain; background:var(--cream); border-radius:10px; border:1px solid #eadfc8; }
+  .prod-info { flex:1; }
+  .prod-info h4 { font-size:15px; color:var(--brown); }
+  .prod-info small { color:#8a7a6e; font-size:12px; }
+  .prod-actions { display:flex; gap:6px; }
+
+  /* অর্ডার টেবিল */
+  .orders-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:10px 8px; text-align:left; border-bottom:1px solid #eadfc8; vertical-align:top; }
+  th { background:var(--cream-2); color:var(--brown); font-weight:600; white-space:nowrap; }
+  .status-select { padding:5px 8px; border-radius:8px; font-size:12px; font-weight:600; border:1px solid #d9c9a5; background:#fff; }
+  .status-New { color:var(--red); }
+  .status-Confirmed { color:#b8860b; }
+  .status-Delivered { color:var(--green); }
+  .empty-note { color:#8a7a6e; font-size:14px; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+
+<!-- লগইন ভিউ -->
+<div class="login-box" id="loginView">
+  <h1>🔐 Admin Panel</h1>
+  <p style="font-size:13px;color:#8a7a6e;margin-top:6px;">Spice Valley ম্যানেজমেন্ট</p>
+  <input type="password" id="adminPass" placeholder="পাসওয়ার্ড দিন">
+  <button class="btn" style="width:100%;" id="loginBtn">লগইন করুন</button>
+  <p id="loginMsg" style="color:var(--red);font-size:12.5px;margin-top:10px;"></p>
+</div>
+
+<!-- অ্যাডমিন প্যানেল -->
+<div class="wrap" id="panelView" hidden>
+  <div class="topbar">
+    <h1>📦 Spice Valley Admin</h1>
+    <button class="btn btn-outline btn-small" id="logoutBtn">লগআউট</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabProducts">প্রোডাক্টসমূহ</button>
+    <button class="tab-btn" id="tabOrders">সব অর্ডার দেখুন</button>
+  </div>
+
+  <!-- প্রোডাক্ট সেকশন -->
+  <div id="productsSection">
+    <div class="layout">
+      <div class="panel">
+        <h3 id="formTitle">নতুন প্রোডাক্ট যোগ করুন</h3>
+        <form id="productForm">
+          <input type="hidden" id="pId">
+          <label>প্রোডাক্টের নাম (English)
+            <input type="text" id="pName" required placeholder="যেমন: Black Pepper">
+          </label>
+          <label>বাংলা নাম
+            <input type="text" id="pBn" required placeholder="যেমন: গোলমরিচ">
+          </label>
+          <label>সংক্ষিপ্ত বর্ণনা (কার্ডে দেখাবে)
+            <textarea id="pDesc" rows="2" required></textarea>
+          </label>
+          <label>প্রোডাক্টের ছবি (আপলোড)
+            <input type="file" id="pImage" accept="image/*">
+            <span class="hint">ছবি না দিলে আগের ছবি/রঙিন কার্ড থাকবে</span>
+          </label>
+          <label>ট্যাগ
+            <input type="text" id="pTag" placeholder="যেমন: New / Best Seller / Hot 🔥">
+          </label>
+          <label>সাইজ ও দাম (প্রতি লাইনে একটি, ফরম্যাট: 250g: 120)
+            <textarea id="pSizes" rows="2" required placeholder="250g: 120&#10;500g: 230"></textarea>
+          </label>
+          <label>প্রোডাক্ট ডিটেইলস (বিস্তারিত)
+            <textarea id="pDetails" rows="3"></textarea>
+          </label>
+          <label>উপকারিতা (প্রতি লাইনে একটি)
+            <textarea id="pBenefits" rows="3"></textarea>
+          </label>
+          <label>কেন আমাদের থেকে নেবেন? (প্রতি লাইনে একটি)
+            <textarea id="pWhy" rows="2"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn" id="saveBtn">সেভ করুন</button>
+            <button type="button" class="btn btn-outline" id="cancelEditBtn" hidden>বাতিল</button>
+          </div>
+          <p id="formMsg" style="font-size:12.5px;margin-top:8px;"></p>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>বর্তমান প্রোডাক্টসমূহ</h3>
+        <div id="productList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- অর্ডার সেকশন -->
+  <div id="ordersSection" hidden>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h3 style="margin-bottom:0;">📋 সব অর্ডারের তালিকা</h3>
+        <button class="btn btn-green btn-small" id="downloadCsvBtn">⬇ Excel/CSV ডাউনলোড</button>
+      </div>
+      <div class="orders-wrap" id="ordersList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Supabase CDN & Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://dbuswqdjmtbiogtyhhvd.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_6Ejez9TLARq_86aj3VDHag_54RXNiqF"; // ⚠️ তোমার sb_publishable_... কী বসাও
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+
+<script>
+const ADMIN_PASSWORD = "farhan123";
+const $ = (id) => document.getElementById(id);
+
+let productsCache = [];
+let ordersCache = [];
+let loggedIn = localStorage.getItem("sv_admin_logged") === "1";
+
+/* লগইন চেক */
+if (loggedIn) {
+  $("loginView").hidden = true;
+  $("panelView").hidden = false;
+  loadProducts();
+}
+
+$("loginBtn").onclick = () => {
+  if ($("adminPass").value === ADMIN_PASSWORD) {
+    loggedIn = true;
+    localStorage.setItem("sv_admin_logged", "1");
+    $("loginMsg").textContent = "";
+    $("loginView").hidden = true;
+    $("panelView").hidden = false;
+    loadProducts();
+  } else {
+    $("loginMsg").textContent = "পাসওয়ার্ড ভুল";
+  }
+};
+
+$("logoutBtn").onclick = () => {
+  localStorage.removeItem("sv_admin_logged");
+  loggedIn = false;
+  $("panelView").hidden = true;
+  $("loginView").hidden = false;
+  $("adminPass").value = "";
+};
+
+/* ট্যাব সুইচ */
+$("tabProducts").onclick = () => {
+  $("tabProducts").classList.add("active");
+  $("tabOrders").classList.remove("active");
+  $("productsSection").hidden = false;
+  $("ordersSection").hidden = true;
+};
+
+$("tabOrders").onclick = () => {
+  $("tabOrders").classList.add("active");
+  $("tabProducts").classList.remove("active");
+  $("productsSection").hidden = true;
+  $("ordersSection").hidden = false;
+  loadOrders();
+};
+
+/* ============ PRODUCTS ============ */
+async function loadProducts() {
+  const { data, error } = await sb
+    .from("products")
+    .select("*")
+    .order("id", { ascending: true });
+
+  if (error) {
+    console.error(error);
+    $("productList").innerHTML = `<p class="empty-note">প্রোডাক্ট লোড হয়নি: ${error.message}</p>`;
+    return;
+  }
+  productsCache = data || [];
+  renderProductList();
+}
+
+function renderProductList() {
+  const box = $("productList");
+  if (!productsCache.length) {
+    box.innerHTML = `<p class="empty-note">কোনো প্রোডাক্ট নেই।</p>`;
+    return;
+  }
+  box.innerHTML = productsCache.map(p => `
+    <div class="prod-item">
+      <img src="${p.image || ''}" alt="" onerror="this.style.visibility='hidden'">
+      <div class="prod-info">
+        <h4>${p.name} (${p.bn})</h4>
+        <small>${(p.sizes || []).map(s => s.label + " ৳" + s.price).join(" • ")}</small>
+      </div>
+      <div class="prod-actions">
+        <button class="btn btn-small btn-outline" onclick="editProduct('${p.id}')">এডিট</button>
+        <button class="btn btn-small btn-danger" onclick="deleteProduct('${p.id}')">ডিলিট</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editProduct(id) {
+  const p = productsCache.find(x => String(x.id) === String(id));
+  if (!p) return;
+
+  $("pId").value = p.id;
+  $("pName").value = p.name || "";
+  $("pBn").value = p.bn || "";
+  $("pDesc").value = p.description || "";
+  $("pTag").value = p.tag || "";
+  $("pSizes").value = (p.sizes || []).map(s => `${s.label}: ${s.price}`).join("\n");
+  $("pDetails").value = p.details || "";
+  $("pBenefits").value = (p.benefits || []).join("\n");
+  $("pWhy").value = (p.why || []).join("\n");
+  $("pImage").value = "";
+  $("formTitle").textContent = "প্রোডাক্ট এডিট করুন";
+  $("cancelEditBtn").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("cancelEditBtn").onclick = () => {
+  $("productForm").reset();
+  $("pId").value = "";
+  $("formTitle").textContent = "নতুন প্রোডাক্ট যোগ করুন";
+  $("cancelEditBtn").hidden = true;
+  $("formMsg").textContent = "";
+};
+
+async function uploadProductImage(file) {
+  const ext = file.name.split('.').pop() || 'jpg';
+  const fileName = `prod_${Date.now()}.${ext}`;
+
+  const { error: upErr } = await sb.storage
+    .from("product-images")
+    .upload(fileName, file);
+
+  if (upErr) throw upErr;
+
+  const { data } = sb.storage
+    .from("product-images")
+    .getPublicUrl(fileName);
+
+  return data.publicUrl;
+}
+
+$("productForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const id = $("pId").value;
+  const saveBtn = $("saveBtn");
+  saveBtn.disabled = true;
+  $("formMsg").style.color = "var(--brown)";
+  $("formMsg").textContent = "সেভ হচ্ছে...";
+
+  try {
+    const sizes = $("pSizes").value.split("\n").filter(l => l.trim()).map(line => {
+      const [label, price] = line.split(":");
+      return { label: (label || "").trim(), price: Number((price || "0").trim()) };
+    });
+
+    let imageUrl = undefined;
+    const file = $("pImage").files[0];
+    if (file) {
+      imageUrl = await uploadProductImage(file);
+    }
+
+    const productData = {
+      name: $("pName").value.trim(),
+      bn: $("pBn").value.trim(),
+      description: $("pDesc").value.trim(),
+      tag: $("pTag").value.trim() || "New",
+      sizes: sizes.length ? sizes : [{ label: "250g", price: 100 }],
+      details: $("pDetails").value.trim(),
+      benefits: $("pBenefits").value.split("\n").filter(x => x.trim()),
+      why: $("pWhy").value.split("\n").filter(x => x.trim())
+    };
+
+    if (imageUrl) productData.image = imageUrl;
+
+    let error;
+    if (id) {
+      const res = await sb.from("products").update(productData).eq("id", id);
+      error = res.error;
+    } else {
+      const res = await sb.from("products").insert([productData]);
+      error = res.error;
+    }
+
+    if (error) throw error;
+
+    $("formMsg").style.color = "var(--green)";
+    $("formMsg").textContent = id ? "✅ আপডেট হয়েছে" : "✅ নতুন প্রোডাক্ট যোগ হয়েছে";
+    $("productForm").reset();
+    $("pId").value = "";
+    $("formTitle").textContent = "নতুন প্রোডাক্ট যোগ করুন";
+    $("cancelEditBtn").hidden = true;
+    loadProducts();
+  } catch (err) {
+    console.error(err);
+    $("formMsg").style.color = "var(--red)";
+    $("formMsg").textContent = "সমস্যা: " + (err.message || "আবার চেষ্টা করুন");
+  }
+  saveBtn.disabled = false;
+};
+
+async function deleteProduct(id) {
+  if (!confirm("এই প্রোডাক্টটি ডিলিট করতে চাও?")) return;
+  const { error } = await sb.from("products").delete().eq("id", id);
+  if (error) return alert("ডিলিট করা যায়নি: " + error.message);
+  loadProducts();
+}
+
+/* ============ ORDERS ============ */
+async function loadOrders() {
+  const box = $("ordersList");
+  box.innerHTML = `<p class="empty-note">লোড হচ্ছে...</p>`;
+
+  const { data, error } = await sb
+    .from("orders")
+    .select("*")
+    .order("id", { ascending: false });
+
+  if (error) {
+    box.innerHTML = `<p class="empty-note">অর্ডার লোড হয়নি: ${error.message}</p>`;
+    return;
+  }
+
+  ordersCache = data || [];
+
+  if (!ordersCache.length) {
+    box.innerHTML = `<p class="empty-note">এখনো কোনো অর্ডার আসেনি।</p>`;
+    return;
+  }
+
+  box.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>তারিখ</th>
+          <th>নাম</th>
+          <th>ফোন</th>
+          <th>জেলা</th>
+          <th>ঠিকানা</th>
+          <th>আইটেম</th>
+          <th>মোট</th>
+          <th>স্ট্যাটাস</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ordersCache.map(o => `
+          <tr>
+            <td><strong>${o.order_id}</strong></td>
+            <td style="white-space:nowrap;">${o.date || ""}</td>
+            <td>${o.name || ""}</td>
+            <td>${o.phone || ""}</td>
+            <td>${o.district || ""}</td>
+            <td>${o.address || ""}${o.note ? `<br><small>নোট: ${o.note}</small>` : ""}</td>
+            <td>${o.items || ""}</td>
+            <td><strong>৳${o.total}</strong></td>
+            <td>
+              <select class="status-select" onchange="changeOrderStatus('${o.id}', this.value)">
+                ${["New","Confirmed","Shipped","Delivered","Cancelled"].map(st =>
+                  `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+                ).join("")}
+              </select>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+async function changeOrderStatus(id, newStatus) {
+  const { error } = await sb
+    .from("orders")
+    .update({ status: newStatus })
+    .eq("id", id);
+
+  if (error) {
+    alert("স্ট্যাটাস পরিবর্তন করা যায়নি: " + error.message);
+  }
+}
+
+/* Excel/CSV ডাউনলোড */
+$("downloadCsvBtn").onclick = () => {
+  if (!ordersCache.length) return alert("ডাউনলোড করার মতো কোনো অর্ডার নেই");
+
+  const headers = ["Order ID", "Date", "Name", "Phone", "District", "Address", "Note", "Items", "Subtotal", "Delivery", "Total", "Payment", "Status"];
+
+  const rows = ordersCache.map(o => [
+    o.order_id, o.date, o.name, o.phone, o.district, o.address, o.note,
+    o.items, o.subtotal, o.delivery, o.total, o.payment, o.status
+  ]);
+
+  const csvContent = "\uFEFF" + [headers, ...rows]
+    .map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+    .join("\r\n");
+
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `spice-valley-orders-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+</script>
+</body>
+</html>

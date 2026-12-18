@@ -1,0 +1,1973 @@
+/* ================= ভেরিয়েবল ================= */
+:root {
+  --cream: #fbf6ec;
+  --cream-2: #f3ead9;
+  --brown: #3a1f14;
+  --gold: #c9972b;
+  --gold-dark: #a87a17;
+  --red: #b5241c;
+  --green: #2f6b3a;
+  --text: #4a3b33;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(58, 31, 20, 0.12);
+
+  /* ব্যাকগ্রাউন্ড ব্লার ও পর্দার মান এখান থেকে বদলাও */
+  --bg-blur: 3px;
+  --bg-overlay: rgba(251, 246, 236, 0.78);
+}
+
+/* ================= রিসেট ও বেসিক ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ================= পুরো পেজের ব্যাকগ্রাউন্ড (ব্লার করা ব্যানার) ================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;
+  z-index: -2;
+  background: url("banner.jpeg") center / cover no-repeat;
+  filter: blur(var(--bg-blur));
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-overlay);
+  pointer-events: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--brown);
+  line-height: 1.2;
+}
+
+/* ================= টপবার ================= */
+.topbar {
+  background: var(--brown);
+  color: #f4e3b5;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+/* ================= হেডার ================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: transparent;
+  border-bottom: 1px solid rgba(201, 151, 43, 0.3);
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 246, 236, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: -1;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  gap: 20px;
+  height: 68px;
+}
+
+.brand img {
+  height: 100px;
+  width: auto;
+  mix-blend-mode: multiply;
+  transform: scale(1.55);
+  transform-origin: left center;
+}
+
+.menu {
+  display: flex;
+  gap: 30px;
+  font-weight: 500;
+}
+
+.menu a {
+  position: relative;
+  padding: 4px 0;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: 0.3s;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+.cart-btn {
+  background: var(--brown);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  font: 500 14px 'Poppins';
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cart-count {
+  background: var(--gold);
+  color: var(--brown);
+  border-radius: 50%;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--brown);
+}
+
+/* ================= বাটন ================= */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 50px;
+  font: 600 15px 'Poppins';
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.25s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(201, 151, 43, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(201, 151, 43, 0.5);
+}
+
+.btn-outline {
+  border-color: var(--brown);
+  color: var(--brown);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline:hover {
+  background: var(--brown);
+  color: #fff;
+}
+
+.full {
+  width: 100%;
+  text-align: center;
+}
+
+/* ================= HERO ================= */
+.hero {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  padding: 70px 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text {
+  max-width: 580px;
+}
+
+.pill {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 50px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  margin: 18px 0;
+}
+
+.hero h1 span {
+  color: var(--gold-dark);
+}
+
+.hero p {
+  font-size: 17px;
+  max-width: 500px;
+  color: var(--brown);
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.hero-points {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+/* ================= সেকশন ================= */
+.section {
+  padding: 80px 0;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 48px;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 8px 0 10px;
+}
+
+.section-head p {
+  color: var(--brown);
+}
+
+/* ================= প্রোডাক্ট ================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: 0 18px 40px rgba(58, 31, 20, 0.2);
+}
+
+/* ================= প্রোডাক্ট কার্ডের ছবি (পুরো ছবি বড় করে দৃশ্যমান) ================= */
+.card-img {
+  height: 340px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img.has-img {
+  background: #fff !important;
+}
+
+.card-img img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+  transition: transform 0.4s ease;
+}
+
+.card-img.has-img .ph {
+  display: none;
+}
+
+.card:hover .card-img img {
+  transform: scale(1.04);
+}
+
+.card-img .ph {
+  position: absolute;
+  font: 700 26px 'Playfair Display';
+  color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+  z-index: 0;
+  padding: 0 14px;
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  background: #fff;
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 22px;
+}
+
+.card-body .bn {
+  color: var(--gold-dark);
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: -6px;
+}
+
+.card-body p {
+  font-size: 14px;
+  flex: 1;
+}
+
+.sizes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.size {
+  border: 1.5px solid #e2d5b8;
+  background: #fff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font: 500 13px 'Poppins';
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.size.active {
+  background: var(--brown);
+  color: #fff;
+  border-color: var(--brown);
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.price {
+  font: 700 26px 'Playfair Display';
+  color: var(--red);
+}
+
+.add-btn {
+  background: var(--brown);
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 50px;
+  font: 600 14px 'Poppins';
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.add-btn:hover {
+  background: var(--gold-dark);
+}
+
+/* ================= অ্যাকশন রো (Add to Cart + Order Now) ================= */
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.action-row .add-btn {
+  flex: 1;
+  background: #fff;
+  color: var(--brown);
+  border: 2px solid var(--brown);
+  padding: 10px 12px;
+  border-radius: 50px;
+  font: 600 13px 'Poppins';
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.action-row .add-btn:hover {
+  background: var(--brown);
+  color: #fff;
+}
+
+.order-now-btn {
+  flex: 1;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 50px;
+  font: 600 13px 'Poppins';
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 4px 12px rgba(201, 151, 43, 0.4);
+}
+
+.order-now-btn:hover {
+  box-shadow: 0 8px 18px rgba(201, 151, 43, 0.55);
+}
+
+/* ================= কেন আমরা ================= */
+.why {
+  background: rgba(58, 31, 20, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.why .section-head h2 {
+  color: #fff;
+}
+
+.why .section-head .eyebrow {
+  color: var(--gold);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.why-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(201, 151, 43, 0.35);
+  padding: 30px 24px;
+  border-radius: var(--radius);
+  text-align: center;
+  color: #e9dcc3;
+}
+
+.why-card h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 12px 0 6px;
+}
+
+.why-icon {
+  font-size: 38px;
+}
+
+.why-card p {
+  font-size: 14px;
+}
+
+/* ================= যোগাযোগ ================= */
+.contact-box {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 151, 43, 0.4);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+
+.contact-box h2 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+/* ================= ফুটার ================= */
+.footer {
+  background: #2a160d;
+  color: #cdbb9c;
+  text-align: center;
+  padding: 30px 0;
+  font-size: 14px;
+}
+
+.footer-logo {
+  height: 70px;
+  margin: 0 auto 10px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 4px 14px;
+}
+
+/* ================= কার্ট ড্রয়ার ================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 90;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: min(400px, 100%);
+  height: 100%;
+  background: #fff;
+  z-index: 100;
+  transition: 0.35s;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.show {
+  right: 0;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.close {
+  background: var(--cream-2);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  margin-top: 60px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px dashed #e5dcc8;
+}
+
+.item h4 {
+  font: 600 15px 'Poppins';
+  color: var(--brown);
+}
+
+.item small {
+  color: #8a7a6e;
+}
+
+/* ================= কার্টের +/- ও মুছুন বাটন ================= */
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.qty button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d9c9a5;
+  background: #fff;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: 0.15s;
+}
+
+.qty button:hover {
+  background: var(--cream-2);
+  border-color: var(--gold);
+}
+
+.qty button:active {
+  transform: scale(0.92);
+}
+
+.qty-num {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.item-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.remove {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 4px;
+  margin-top: 4px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: 0.15s;
+}
+
+.remove:hover {
+  color: #7d130d;
+  text-decoration: underline;
+}
+
+.drawer-foot {
+  padding: 18px 20px;
+  border-top: 1px solid #eee;
+  background: var(--cream);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.row.total {
+  font-size: 18px;
+  color: var(--brown);
+  border-top: 1px solid #e5dcc8;
+  padding-top: 8px;
+  margin-top: 6px;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--green);
+  margin: 8px 0 12px;
+  min-height: 16px;
+}
+
+/* ================= চেকআউট মডাল ================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  padding: 16px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 22px;
+  padding: 30px;
+  width: min(480px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.modal-box h3 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.muted {
+  color: #8a7a6e;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--brown);
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 11px 14px;
+  border: 1.5px solid #e2d5b8;
+  border-radius: 12px;
+  font: 400 14px 'Poppins';
+  background: var(--cream);
+  outline: none;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: var(--gold);
+}
+
+.order-sum {
+  background: var(--cream-2);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 6px 0 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.success {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.tick {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 34px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+}
+
+.success p {
+  margin-bottom: 8px;
+}
+
+/* ================= জেলা সার্চ ড্রপডাউন ================= */
+.district-wrap {
+  position: relative;
+  margin-top: 5px;
+}
+
+.district-wrap input {
+  width: 100%;
+  padding: 11px 40px 11px 14px;
+  border: 1.5px solid #e2d5b8;
+  border-radius: 12px;
+  font: 400 14px 'Poppins';
+  background: var(--cream);
+  outline: none;
+  cursor: pointer;
+}
+
+.district-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid #e2d5b8;
+  border-radius: 12px;
+  max-height: 230px;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+  z-index: 30;
+  display: none;
+}
+
+.district-list.show {
+  display: block;
+}
+
+.district-list div {
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.district-list div:hover {
+  background: var(--cream-2);
+  color: var(--brown);
+}
+
+.district-list div.active {
+  background: var(--gold);
+  color: #fff;
+  font-weight: 600;
+}
+
+.district-list .no-result {
+  color: #999;
+  cursor: default;
+  text-align: center;
+}
+
+.district-list .no-result:hover {
+  background: #fff;
+  color: #999;
+}
+
+/* ================= টোস্ট মেসেজ ================= */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  background: var(--brown);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  transition: 0.35s;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+}
+
+/* ================= মোবাইল / ট্যাবলেট ================= */
+@media (max-width: 860px) {
+  :root {
+    --bg-blur: 3px;
+    --bg-overlay: rgba(251, 246, 236, 0.85);
+  }
+
+  body::before {
+    background-position: 75% center;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 50px 0;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    flex-direction: column;
+    gap: 0;
+    display: none;
+    border-bottom: 1px solid #eadfc8;
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 14px 5%;
+  }
+
+  .nav {
+    position: relative;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .brand img {
+    height: 70px;
+    transform: scale(1.4);
+    transform-origin: left center;
+  }
+
+  .card-img {
+    height: 300px;
+  }
+}
+
+
+
+/* ================= প্রোডাক্ট ছবি ফুল সাইজ ওভাররাইড ================= */
+.card-img {
+  height: 440px !important;          /* ছবির বক্স অনেক বড় করা হলো */
+  background: #fff !important;
+  display: grid;
+  place-items: center;
+}
+
+.card-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;    /* পুরো পাউচ কাটা পড়বে না */
+  object-position: center !important;
+  padding: 4px !important;
+}
+
+.card-img.has-img .ph {
+  display: none !important;          /* ছবি থাকলে পেছনের বাংলা লেখা লুকাবে */
+}
+
+/* মোবাইলে একটু ছোট */
+@media (max-width: 860px) {
+  .card-img {
+    height: 380px !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= ট্রান্সপারেন্ট ওভারলে কার্ড (সাদা অংশ বাদ) ================= */
+.product-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+  gap: 24px !important;
+}
+
+.card {
+  position: relative !important;
+  background: #2a160d !important;   /* নিচের দিকে কাঠের মতো গাঢ় ব্রাউন, সাদা নয় */
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(201, 151, 43, 0.3) !important;
+  box-shadow: var(--shadow) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: transform 0.3s, box-shadow 0.3s !important;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ছবির অংশ পুরো পাউচ দেখাবে */
+.card-img {
+  position: relative !important;
+  height: 360px !important;         /* পুরো পাউচ ফিট হবে */
+  width: 100% !important;
+  background: #2a160d !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.card-img.has-img {
+  background: #2a160d !important;
+}
+
+.card-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;    /* পুরো পাউচ কাটবে না */
+  object-position: center top !important;
+  padding: 0 !important;
+  transition: transform 0.4s ease !important;
+}
+
+.card:hover .card-img img {
+  transform: scale(1.03) !important;
+}
+
+/* নিচের লেখা-বাটন পাউচের ছবির ওপরেই ট্রান্সপারেন্টভাবে বসবে */
+.card-body {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: -90px !important;      /* সাদা অংশ বাদ দিয়ে ছবির ওপর টেনে আনা হয়েছে */
+  padding: 24px 16px 16px !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(42, 22, 13, 0) 0%,
+    rgba(42, 22, 13, 0.72) 26%,
+    rgba(42, 22, 13, 0.94) 55%,
+    #2a160d 100%
+  ) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  flex: none !important;
+}
+
+.card-body h3 {
+  color: #fffdf7 !important;
+  font-size: 20px !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.card-body .bn {
+  color: #f3c45c !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  margin-top: -2px !important;
+}
+
+.card-body p {
+  color: #f4eadc !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  flex: none !important;
+  margin: 0 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.sizes {
+  gap: 6px !important;
+  margin-top: 2px !important;
+}
+
+.size {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  padding: 4px 11px !important;
+  font-size: 12px !important;
+  backdrop-filter: blur(4px);
+}
+
+.size.active {
+  background: var(--gold) !important;
+  color: #2a160d !important;
+  border-color: var(--gold) !important;
+  font-weight: 700 !important;
+}
+
+.price-row {
+  margin-top: 2px !important;
+}
+
+.price {
+  color: #ffd166 !important;
+  font-size: 23px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.action-row {
+  gap: 8px !important;
+  margin-top: 4px !important;
+}
+
+.action-row .add-btn {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+  border: 2px solid rgba(255, 255, 255, 0.7) !important;
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  backdrop-filter: blur(4px);
+}
+
+.action-row .add-btn:hover {
+  background: #fff !important;
+  color: var(--brown) !important;
+}
+
+.order-now-btn {
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important;
+  color: #fff !important;
+}
+
+.tag {
+  top: 12px !important;
+  left: 12px !important;
+  z-index: 5 !important;
+}
+
+@media (max-width: 860px) {
+  .card-img {
+    height: 320px !important;
+  }
+  .card-body {
+    margin-top: -80px !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= PRODUCT DETAILS MODAL ================= */
+.details-hint {
+  font-size: 11px;
+  color: var(--gold-dark);
+  text-align: center;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.product-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 10, 5, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 150;
+  padding: 16px;
+}
+
+.product-modal.show {
+  display: flex;
+}
+
+.product-modal-box {
+  background: var(--cream);
+  border-radius: 22px;
+  width: min(920px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 26px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(201, 151, 43, 0.35);
+}
+
+.product-modal-box .modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+}
+
+.pm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.pm-left {
+  display: flex;
+  align-items: stretch;
+}
+
+.pm-img-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm-img-wrap.has-img {
+  background: #fff !important;
+}
+
+.pm-img-wrap img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.pm-img-wrap.has-img .pm-ph {
+  display: none;
+}
+
+.pm-ph {
+  position: absolute;
+  font: 700 28px 'Playfair Display';
+  color: rgba(255, 255, 255, 0.92);
+  z-index: 0;
+}
+
+.pm-right h2 {
+  font-size: 28px;
+  color: var(--brown);
+  margin-bottom: 2px;
+}
+
+.pm-bn {
+  color: var(--gold-dark);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.pm-price {
+  font: 700 30px 'Playfair Display';
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.pm-field {
+  margin-bottom: 14px;
+}
+
+.pm-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+
+.pm-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pm-qty-row label {
+  margin-bottom: 0;
+}
+
+.pm-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1.5px solid #e2d5b8;
+  border-radius: 50px;
+  padding: 4px 10px;
+}
+
+.pm-qty button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d9c9a5;
+  background: var(--cream);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.pm-qty button:hover {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.pm-qty span {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.pm-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pm-cart-btn {
+  background: #fff;
+  color: var(--brown);
+  border: 2px solid var(--brown);
+  padding: 11px 12px;
+  border-radius: 50px;
+  font: 600 14px 'Poppins';
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.pm-cart-btn:hover {
+  background: var(--brown);
+  color: #fff;
+}
+
+.pm-buy-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  border: none;
+  padding: 11px 12px;
+  border-radius: 50px;
+  font: 600 14px 'Poppins';
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201, 151, 43, 0.4);
+  transition: 0.25s;
+}
+
+.pm-buy-btn:hover {
+  box-shadow: 0 8px 18px rgba(201, 151, 43, 0.55);
+}
+
+.pm-total-line {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--brown);
+}
+
+.pm-total-line strong {
+  color: var(--red);
+  font-size: 18px;
+}
+
+.pm-extra {
+  margin-top: 24px;
+  border-top: 1px dashed #d9c9a5;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pm-section {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(201, 151, 43, 0.25);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.pm-section h3 {
+  font-size: 18px;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+
+.pm-section p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.pm-section ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pm-section li {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .pm-grid {
+    grid-template-columns: 1fr;
+  }
+  .pm-img-wrap {
+    min-height: 250px;
+  }
+  .pm-right h2 {
+    font-size: 22px;
+  }
+  .product-modal-box {
+    padding: 18px;
+  }
+}
+
+
+
+
+
+
+
+/* মোডালের ভেতরে সাইজ বাটন স্পষ্ট করা */
+.pm-sizes .size {
+  background: #fff !important;
+  color: var(--brown) !important;
+  border: 1.5px solid #d9c9a5 !important;
+  backdrop-filter: none !important;
+  font-weight: 600 !important;
+}
+
+.pm-sizes .size.active {
+  background: var(--brown) !important;
+  color: #fff !important;
+  border-color: var(--brown) !important;
+}
+
+
+
+
+
+
+
+
+
+/* ================= USER ACCOUNT ================= */
+.account-btn {
+  background: #fff;
+  color: var(--brown);
+  border: 2px solid var(--brown);
+  padding: 8px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  font: 600 13px 'Poppins';
+  transition: 0.25s;
+  margin-left: auto;
+}
+.account-btn:hover {
+  background: var(--brown);
+  color: #fff;
+}
+.nav {
+  gap: 12px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 50px;
+  border: 1.5px solid #e2d5b8;
+  background: #fff;
+  font: 600 13px 'Poppins';
+  color: var(--brown);
+  cursor: pointer;
+}
+.auth-tab.active {
+  background: var(--brown);
+  color: #fff;
+  border-color: var(--brown);
+}
+.auth-msg {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--red);
+  min-height: 18px;
+}
+.profile-card {
+  background: var(--cream-2);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+
+
+
+
+
+/* ================= HERO SOCIAL ICONS ================= */
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  border: 2px solid rgba(201, 151, 43, 0.55);
+  box-shadow: 0 4px 12px rgba(58, 31, 20, 0.15);
+}
+
+/* ফেসবুক আইকন - থিমের ব্রাউন ও গোল্ড টাচ */
+.social-icon.fb {
+  background: linear-gradient(135deg, var(--brown), #5a3222);
+}
+
+.social-icon.fb:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(58, 31, 20, 0.35);
+  background: linear-gradient(135deg, #4d291a, var(--brown));
+}
+
+/* হোয়াটসঅ্যাপ আইকন - থিমের সবুজ */
+.social-icon.wa {
+  background: linear-gradient(135deg, var(--green), #215029);
+}
+
+.social-icon.wa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(47, 107, 58, 0.38);
+  background: linear-gradient(135deg, #3b854a, var(--green));
+}
+
+.social-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--brown);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(201, 151, 43, 0.35);
+  padding: 6px 12px;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width: 860px) {
+  .hero-socials {
+    margin-top: 16px;
+  }
+  .social-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .social-label {
+    font-size: 11.5px;
+  }
+}
+
+
+
+
+
+
+
+/* ================= HERO SOCIAL BAR (THÈME MATCH) ================= */
+.hero-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 5px 8px 5px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(201, 151, 43, 0.45);
+  border-radius: 50px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(58, 31, 20, 0.08);
+}
+
+.social-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brown);
+  letter-spacing: 0.2px;
+}
+
+.social-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(201, 151, 43, 0.5);
+  margin: 0 4px;
+}
+
+.social-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ফেসবুক: গাঢ় ব্রাউন + গোল্ড টাচ */
+.social-icon.fb {
+  background: var(--brown);
+  color: #f4e3b5;
+  border: 1.5px solid rgba(201, 151, 43, 0.7);
+}
+
+.social-icon.fb:hover {
+  transform: translateY(-2px);
+  background: #4f2c1d;
+  box-shadow: 0 6px 14px rgba(58, 31, 20, 0.3);
+}
+
+/* হোয়াটসঅ্যাপ: থিমের গোল্ড গ্রেডিয়েন্ট */
+.social-icon.wa {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+.social-icon.wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(201, 151, 43, 0.45);
+}
+
+@media (max-width: 860px) {
+  .hero-socials {
+    margin-top: 14px;
+    padding: 4px 6px 4px 12px;
+  }
+  .social-text {
+    font-size: 11.5px;
+  }
+  .social-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+
+
+
+
+
+/* ================= হেডার ও লোগো অ্যাডজাস্টমেন্ট ================= */
+.nav {
+  height: 72px;
+  gap: 16px;
+  justify-content: flex-start; /* লোগো ও মেনু বাঁদিকে, অ্যাকাউন্ট ও কার্ট ডানদিকে */
+}
+
+.brand {
+  margin-left: -24px;   /* লোগোকে আরও বাঁদিকে সরানো হলো */
+  margin-right: 18px;   /* লোগো ও মেনুর মাঝে ফাঁক */
+  flex-shrink: 0;
+}
+
+.brand img {
+  height: 100px;         /* লেআউটের ভেতরে মানানসই */
+  width: auto;
+  mix-blend-mode: multiply;
+  transform: scale(1.32); /* আগের 1.55 থেকে কমিয়ে আনা হলো */
+  transform-origin: left center;
+}
+
+.menu {
+  margin-right: auto;   /* মেনু লোগোর পাশে থাকবে, অ্যাকাউন্ট/কার্ট ডানে চলে যাবে */
+  gap: 24px;
+}
+
+.account-btn {
+  margin-left: 0;       /* আগের margin-left: auto বাতিল */
+}
+
+/* মোবাইল ভিউতে লোগো আরও কমপ্যাক্ট */
+@media (max-width: 860px) {
+  .brand {
+    margin-left: 0;
+    margin-right: 10px;
+  }
+  .brand img {
+    height: 70px;
+    transform: scale(1.2);
+  }
+}
+
+
+
+
+
+
+/* ================= মোবাইল হেডার বাটন ও ডার্ক মেনু ফিক্স ================= */
+@media (max-width: 860px) {
+  .nav {
+    justify-content: space-between;
+    gap: 6px;
+    height: 64px;
+  }
+
+  .brand {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  /* Login / Account ও Cart বাটন ছোট ও কম্প্যাক্ট */
+  .account-btn,
+  .cart-btn {
+    height: 34px;
+    padding: 5px 11px;
+    font-size: 12px;
+    gap: 5px;
+    border-radius: 50px;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+
+  .account-btn {
+    border: 1.5px solid var(--brown);
+  }
+
+  .cart-btn {
+    background: var(--brown);
+    color: #fff;
+  }
+
+  .cart-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .burger {
+    font-size: 24px;
+    padding: 2px 4px;
+  }
+
+  /* মোবাইল ড্রপডাউন মেনু: গাঢ় ব্রাউন + সোনালি এক্সেন্ট */
+  .menu {
+    background: #2a160d !important;
+    border-bottom: 2px solid var(--gold);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+    padding: 6px 0;
+    overflow: hidden;
+  }
+
+  .menu a {
+    color: #f4e3b5 !important;
+    padding: 13px 6%;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(201, 151, 43, 0.18);
+    transition: background 0.2s, color 0.2s, padding-left 0.2s;
+  }
+
+  .menu a:last-child {
+    border-bottom: none;
+  }
+
+  .menu a:hover,
+  .menu a:active {
+    background: rgba(201, 151, 43, 0.16);
+    color: var(--gold) !important;
+    padding-left: 7.5%;
+  }
+
+  /* মোবাইলে মেনুর নিচের আন্ডারলাইন লাইন বন্ধ */
+  .menu a::after {
+    display: none;
+  }
+}
+
+
+
+
+
+
+/* ================= আমার অর্ডারসমূহ (My Orders + OTP) ================= */
+.my-orders-box {
+  margin: 16px 0;
+  border-top: 1px dashed #d9c9a5;
+  padding-top: 14px;
+}
+
+.my-orders-box h4 {
+  font-size: 15px;
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+
+.my-order-item {
+  background: var(--cream);
+  border: 1px solid #eadfc8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.my-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.my-order-id {
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.my-order-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: var(--cream-2);
+  color: var(--brown);
+}
+
+.my-order-status.Delivered {
+  background: var(--green);
+  color: #fff;
+}
+
+.my-order-status.Cancelled {
+  background: var(--red);
+  color: #fff;
+}
+
+.my-order-otp {
+  margin-top: 8px;
+  background: #fff;
+  border: 1.5px dashed var(--gold);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.my-order-otp span {
+  font-size: 12px;
+  color: #8a7a6e;
+}
+
+.my-order-otp strong {
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: var(--red);
+  font-family: 'Poppins', sans-serif;
+}
+
+.otp-delivered-note {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+}

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Valley — Delivery Confirmation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf6ec;
+    --cream-2: #f3ead9;
+    --brown: #3a1f14;
+    --gold: #c9972b;
+    --gold-dark: #a87a17;
+    --red: #b5241c;
+    --green: #2f6b3a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: #4a3b33;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .box {
+    background: #fff;
+    width: min(420px, 100%);
+    border-radius: 20px;
+    padding: 26px 22px;
+    box-shadow: 0 14px 40px rgba(58, 31, 20, 0.15);
+    border: 1px solid rgba(201, 151, 43, 0.35);
+  }
+
+  .logo-row {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .logo-row img {
+    height: 56px;
+    margin: 0 auto 6px;
+    mix-blend-mode: multiply;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .sub {
+    font-size: 12.5px;
+    color: #8a7a6e;
+    text-align: center;
+    margin: 6px 0 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+
+  input {
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px 14px;
+    border: 1.5px solid #e2d5b8;
+    border-radius: 12px;
+    font: 500 15px 'Poppins';
+    background: var(--cream);
+    outline: none;
+    letter-spacing: 0.5px;
+  }
+
+  input:focus {
+    border-color: var(--gold);
+    background: #fff;
+  }
+
+  #otpInput {
+    letter-spacing: 6px;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #fff;
+    font: 600 15px 'Poppins';
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(201, 151, 43, 0.4);
+    transition: 0.2s;
+  }
+
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+  .msg {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    display: none;
+    line-height: 1.5;
+  }
+
+  .msg.error {
+    display: block;
+    background: #fdecea;
+    color: var(--red);
+    border: 1px solid #f5b7b1;
+  }
+
+  .msg.success {
+    display: block;
+    background: #e9f5ec;
+    color: var(--green);
+    border: 1px solid #a9d6b4;
+  }
+
+  .order-info {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--brown);
+  }
+
+  .footer-note {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 11px;
+    color: #8a7a6e;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="logo-row">
+    <img src="logo.jpeg" alt="Spice Valley">
+    <h2>ডেলিভারি কনফার্মেশন</h2>
+    <p class="sub">কাস্টমারের কাছ থেকে OTP নিয়ে অর্ডার ডেলিভারড করুন</p>
+  </div>
+
+  <form id="deliveryForm">
+    <label>অর্ডার আইডি (Order ID)
+      <input type="text" id="orderIdInput" required placeholder="যেমন: SV0609084" autocomplete="off">
+    </label>
+
+    <label>কাস্টমারের OTP
+      <input type="tel" id="otpInput" required maxlength="6" pattern="[0-9]{6}" placeholder="6 সংখ্যার OTP" autocomplete="off">
+    </label>
+
+    <button type="submit" class="btn" id="confirmBtn">ডেলিভারি কনফার্ম করুন</button>
+  </form>
+
+  <div class="msg" id="msgBox"></div>
+
+  <p class="footer-note">🔒 শুধুমাত্র ডেলিভারি কনফার্ম করার জন্য নির্ধারিত পেজ</p>
+</div>
+
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://dbuswqdjmtbiogtyhhvd.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_6Ejez9TLARq_86aj3VDHag_54RXNiqF"; // ⚠️ এখানে তোমার sb_publishable_... কী বসাও
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const $ = (id) => document.getElementById(id);
+
+  $("deliveryForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const orderId = $("orderIdInput").value.trim().toUpperCase();
+    const otp = $("otpInput").value.trim();
+    const btn = $("confirmBtn");
+    const msg = $("msgBox");
+
+    msg.className = "msg";
+    msg.innerHTML = "";
+
+    btn.disabled = true;
+    btn.textContent = "যাচাই করা হচ্ছে...";
+
+    try {
+      // ১. অর্ডার খুঁজে বের করা
+      const { data: order, error } = await sb
+        .from("orders")
+        .select("*")
+        .eq("order_id", orderId)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!order) {
+        msg.className = "msg error";
+        msg.textContent = "❌ এই অর্ডার আইডিতে কোনো অর্ডার পাওয়া যায়নি। আইডি আবার চেক করুন।";
+        return;
+      }
+
+      if (order.status === "Delivered") {
+        msg.className = "msg error";
+        msg.textContent = "⚠️ এই অর্ডারটি আগেই ডেলিভারি সম্পন্ন হয়েছে।";
+        return;
+      }
+
+      if (order.status === "Cancelled") {
+        msg.className = "msg error";
+        msg.textContent = "❌ এই অর্ডারটি বাতিল করা হয়েছে।";
+        return;
+      }
+
+      // ২. OTP মেলানো
+      if (String(order.otp || "").trim() !== otp) {
+        msg.className = "msg error";
+        msg.textContent = "❌ OTP মিলছে না! কাস্টমারের কাছ থেকে সঠিক ৬ সংখ্যার OTP নিন।";
+        return;
+      }
+
+      // ৩. স্ট্যাটাস Delivered করা
+      const { error: upErr } = await sb
+        .from("orders")
+        .update({ status: "Delivered" })
+        .eq("id", order.id);
+
+      if (upErr) throw upErr;
+
+      msg.className = "msg success";
+      msg.innerHTML = `
+        ✅ ডেলিভারি সফলভাবে কনফার্ম হয়েছে!<br>
+        <div class="order-info">
+          <strong>অর্ডার:</strong> ${order.order_id}<br>
+          <strong>কাস্টমার:</strong> ${order.name} (${order.phone})<br>
+          <strong>ঠিকানা:</strong> ${order.address}, ${order.district}<br>
+          <strong>আদায়কৃত টাকা:</strong> ৳${order.total}
+        </div>
+      `;
+
+      $("deliveryForm").reset();
+    } catch (err) {
+      console.error(err);
+      msg.className = "msg error";
+      msg.textContent = "সার্ভারে সমস্যা হয়েছে: " + (err.message || "ইন্টারনেট চেক করুন");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "ডেলিভারি কনফার্ম করুন";
+    }
+  });
+</script>
+</body>
+</html>
