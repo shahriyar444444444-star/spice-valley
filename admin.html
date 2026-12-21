@@ -90,14 +90,47 @@
   .inv-totals .row.grand { border-top: 2px solid #3a1f14; margin-top: 4px; padding-top: 6px; font-weight: 700; font-size: 15px; color: #b5241c; }
   .inv-footer { margin-top: 18px; text-align: center; font-size: 12px; color: #666; border-top: 1px dashed #d9c9a5; padding-top: 10px; }
 
-  /* প্রিন্ট করার সময় শুধু ইনভয়েস যেন প্রিন্ট হয় */
+ 
+    /* প্রিন্টের সময় শুধু ইনভয়েস প্রিন্ট হবে */
   @media print {
-    body * { visibility: hidden; }
-    #invoiceBox, #invoiceBox * { visibility: visible; }
-    #invoiceBox { position: absolute; left: 0; top: 0; width: 100%; padding: 10px; }
-    .invoice-top-actions { display: none !important; }
-    .invoice-modal { position: static; background: none; padding: 0; }
-    .invoice-card { box-shadow: none; padding: 0; max-height: none; }
+    body > *:not(#invoiceModal) {
+      display: none !important;
+    }
+
+    #invoiceModal {
+      display: block !important;
+      position: static !important;
+      inset: auto !important;
+      background: none !important;
+      padding: 0 !important;
+      backdrop-filter: none !important;
+    }
+
+    #invoiceModal .invoice-card {
+      display: block !important;
+      width: 100% !important;
+      max-height: none !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      position: static !important;
+    }
+
+    #invoiceModal .invoice-top-actions {
+      display: none !important;
+    }
+
+    #invoiceBox {
+      display: block !important;
+      position: static !important;
+      width: 100% !important;
+      padding: 0 !important;
+    }
+
+    @page {
+      margin: 12mm;
+    }
   }
 </style>
 </head>

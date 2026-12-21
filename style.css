@@ -2156,33 +2156,44 @@ form textarea:focus {
   color: #fff;
 }
 
-/* প্রিন্টের সময় শুধু কাস্টমার ইনভয়েস যেন প্রিন্ট হয় */
+/* প্রিন্টের সময় শুধু কাস্টমার ইনভয়েস প্রিন্ট হবে */
 @media print {
-  body * {
-    visibility: hidden;
-  }
-  #customerInvoiceBox,
-  #customerInvoiceBox * {
-    visibility: visible;
-  }
-  #customerInvoiceBox {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    padding: 10px;
-  }
-  .invoice-top-actions {
+  body > *:not(#customerInvoiceModal) {
     display: none !important;
   }
-  .invoice-modal {
-    position: static;
-    background: none;
-    padding: 0;
+
+  #customerInvoiceModal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: none !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
   }
-  .invoice-card {
-    box-shadow: none;
-    padding: 0;
-    max-height: none;
+
+  #customerInvoiceModal .invoice-card {
+    display: block !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    position: static !important;
+  }
+
+  #customerInvoiceModal .invoice-top-actions {
+    display: none !important;
+  }
+
+  #customerInvoiceBox {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  @page {
+    margin: 12mm;
   }
 }
