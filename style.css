@@ -1971,3 +1971,218 @@ form textarea:focus {
   color: var(--green);
   font-weight: 600;
 }
+
+
+
+
+
+
+/* ================= কাস্টমার ইনভয়েস মোডাল ================= */
+.invoice-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 10, 5, 0.75);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
+  padding: 16px;
+}
+
+.invoice-modal.show {
+  display: flex;
+}
+
+.invoice-card {
+  background: #fff;
+  width: min(680px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 22px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.invoice-top-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#customerInvoiceBox {
+  color: #222;
+  font-family: 'Poppins', sans-serif;
+}
+
+.inv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #3a1f14;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inv-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inv-brand img {
+  height: 90px;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+.inv-brand h2 {
+  font-family: 'Playfair Display', serif;
+  color: #3a1f14;
+  font-size: 20px;
+  margin: 0;
+}
+
+.inv-brand small {
+  color: #a87a17;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.inv-meta {
+  text-align: right;
+  font-size: 12px;
+  color: #555;
+}
+
+.inv-meta strong {
+  color: #3a1f14;
+}
+
+.inv-section {
+  margin-bottom: 12px;
+}
+
+.inv-section h4 {
+  font-size: 12.5px;
+  color: #3a1f14;
+  border-bottom: 1px dashed #d9c9a5;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inv-section p {
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.inv-table th {
+  background: #f3ead9;
+  color: #3a1f14;
+  padding: 7px 8px;
+  border: 1px solid #d9c9a5;
+  text-align: left;
+}
+
+.inv-table td {
+  padding: 7px 8px;
+  border: 1px solid #d9c9a5;
+}
+
+.inv-totals {
+  margin-top: 10px;
+  width: 240px;
+  margin-left: auto;
+  font-size: 12.5px;
+}
+
+.inv-totals .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.inv-totals .row.grand {
+  border-top: 2px solid #3a1f14;
+  margin-top: 4px;
+  padding-top: 6px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #b5241c;
+}
+
+.inv-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  border-top: 1px dashed #d9c9a5;
+  padding-top: 10px;
+}
+
+/* কাস্টমারের অর্ডার কার্ডে ইনভয়েস বাটন */
+.my-order-inv-wrap {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.my-order-inv-btn {
+  background: #fff;
+  color: var(--brown);
+  border: 1.5px solid var(--brown);
+  padding: 5px 12px;
+  border-radius: 50px;
+  font: 600 12px 'Poppins';
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.my-order-inv-btn:hover {
+  background: var(--brown);
+  color: #fff;
+}
+
+/* প্রিন্টের সময় শুধু কাস্টমার ইনভয়েস যেন প্রিন্ট হয় */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #customerInvoiceBox,
+  #customerInvoiceBox * {
+    visibility: visible;
+  }
+  #customerInvoiceBox {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 10px;
+  }
+  .invoice-top-actions {
+    display: none !important;
+  }
+  .invoice-modal {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+  .invoice-card {
+    box-shadow: none;
+    padding: 0;
+    max-height: none;
+  }
+}

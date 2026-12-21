@@ -20,7 +20,7 @@
   .btn-outline { background:#fff; color:var(--brown); border:2px solid var(--brown); }
   .btn-danger { background:var(--red); color:#fff; border:none; }
   .btn-green { background:var(--green); color:#fff; border:none; }
-  .btn-small { padding:6px 14px; font-size:12px; }
+  .btn-small { padding:6px 12px; font-size:12px; }
 
   /* প্যানেল */
   .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
@@ -52,10 +52,53 @@
   th, td { padding:10px 8px; text-align:left; border-bottom:1px solid #eadfc8; vertical-align:top; }
   th { background:var(--cream-2); color:var(--brown); font-weight:600; white-space:nowrap; }
   .status-select { padding:5px 8px; border-radius:8px; font-size:12px; font-weight:600; border:1px solid #d9c9a5; background:#fff; }
-  .status-New { color:var(--red); }
-  .status-Confirmed { color:#b8860b; }
-  .status-Delivered { color:var(--green); }
   .empty-note { color:#8a7a6e; font-size:14px; text-align:center; padding:20px; }
+
+  /* ইনভয়েস মোডাল */
+  .invoice-modal {
+    position: fixed; inset: 0; background: rgba(20, 10, 5, 0.72);
+    backdrop-filter: blur(5px); display: none;
+    align-items: center; justify-content: center; z-index: 200; padding: 16px;
+  }
+  .invoice-modal.show { display: flex; }
+  .invoice-card {
+    background: #fff; width: min(680px, 100%); max-height: 92vh; overflow-y: auto;
+    border-radius: 16px; padding: 26px; position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  }
+  .invoice-top-actions {
+    display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px;
+  }
+
+  /* রিসিটের ভেতরের ডিজাইন */
+  #invoiceBox { color: #222; font-family: 'Poppins', sans-serif; }
+  .inv-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #3a1f14; padding-bottom: 12px; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+  .inv-brand { display: flex; align-items: center; gap: 10px; }
+    .inv-brand img { height: 90px; width: auto; mix-blend-mode: multiply; }
+  .inv-brand h2 { font-family: 'Playfair Display', serif; color: #3a1f14; font-size: 22px; margin: 0; }
+  .inv-brand small { color: #a87a17; font-size: 11px; font-weight: 600; letter-spacing: 1px; }
+  .inv-meta { text-align: right; font-size: 12px; color: #555; }
+  .inv-meta strong { color: #3a1f14; }
+  .inv-section { margin-bottom: 14px; }
+  .inv-section h4 { font-size: 13px; color: #3a1f14; border-bottom: 1px dashed #d9c9a5; padding-bottom: 4px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .inv-section p { font-size: 13px; margin-bottom: 4px; }
+  .inv-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  .inv-table th { background: #f3ead9; color: #3a1f14; padding: 8px; border: 1px solid #d9c9a5; text-align: left; }
+  .inv-table td { padding: 8px; border: 1px solid #d9c9a5; }
+  .inv-totals { margin-top: 12px; width: 260px; margin-left: auto; font-size: 13px; }
+  .inv-totals .row { display: flex; justify-content: space-between; padding: 4px 0; }
+  .inv-totals .row.grand { border-top: 2px solid #3a1f14; margin-top: 4px; padding-top: 6px; font-weight: 700; font-size: 15px; color: #b5241c; }
+  .inv-footer { margin-top: 18px; text-align: center; font-size: 12px; color: #666; border-top: 1px dashed #d9c9a5; padding-top: 10px; }
+
+  /* প্রিন্ট করার সময় শুধু ইনভয়েস যেন প্রিন্ট হয় */
+  @media print {
+    body * { visibility: hidden; }
+    #invoiceBox, #invoiceBox * { visibility: visible; }
+    #invoiceBox { position: absolute; left: 0; top: 0; width: 100%; padding: 10px; }
+    .invoice-top-actions { display: none !important; }
+    .invoice-modal { position: static; background: none; padding: 0; }
+    .invoice-card { box-shadow: none; padding: 0; max-height: none; }
+  }
 </style>
 </head>
 <body>
@@ -141,6 +184,17 @@
       </div>
       <div class="orders-wrap" id="ordersList"></div>
     </div>
+  </div>
+</div>
+
+<!-- ইনভয়েস মোডাল -->
+<div class="invoice-modal" id="invoiceModal">
+  <div class="invoice-card">
+    <div class="invoice-top-actions">
+      <button class="btn btn-small" id="printInvoiceBtn">🖨 প্রিন্ট / PDF সেভ করুন</button>
+      <button class="btn btn-outline btn-small" id="closeInvoiceBtn">✕ বন্ধ করুন</button>
+    </div>
+    <div id="invoiceBox"></div>
   </div>
 </div>
 
@@ -386,6 +440,7 @@ async function loadOrders() {
           <th>আইটেম</th>
           <th>মোট</th>
           <th>স্ট্যাটাস</th>
+          <th>ইনভয়েস</th>
         </tr>
       </thead>
       <tbody>
@@ -406,6 +461,9 @@ async function loadOrders() {
                 ).join("")}
               </select>
             </td>
+            <td>
+              <button class="btn btn-small btn-outline" onclick="showInvoice('${o.id}')">🖨 ইনভয়েস</button>
+            </td>
           </tr>
         `).join("")}
       </tbody>
@@ -423,6 +481,87 @@ async function changeOrderStatus(id, newStatus) {
     alert("স্ট্যাটাস পরিবর্তন করা যায়নি: " + error.message);
   }
 }
+
+/* ============ INVOICE ============ */
+function showInvoice(id) {
+  const o = ordersCache.find(x => String(x.id) === String(id));
+  if (!o) return;
+
+  // আইটেম স্ট্রিংকে লিস্ট আকারে দেখানো
+  const itemsText = (o.items || "").split(",").map(x => x.trim()).filter(Boolean);
+
+  $("invoiceBox").innerHTML = `
+    <div class="inv-header">
+      <div class="inv-brand">
+        <img src="logo.jpeg" alt="Spice Valley">
+        <div>
+          <h2>SPICE VALLEY</h2>
+          <small>PURE SPICES • 100% NATURAL</small>
+        </div>
+      </div>
+      <div class="inv-meta">
+        <div><strong>INVOICE</strong></div>
+        <div>Order ID: <strong>${o.order_id}</strong></div>
+        <div>Date: ${o.date || ""}</div>
+        <div>Payment: ${o.payment || "Cash on Delivery"}</div>
+      </div>
+    </div>
+
+    <div class="inv-section">
+      <h4>কাস্টমারের তথ্য</h4>
+      <p><strong>নাম:</strong> ${o.name || ""}</p>
+      <p><strong>মোবাইল:</strong> ${o.phone || ""}</p>
+      <p><strong>জেলা:</strong> ${o.district || ""}</p>
+      <p><strong>ঠিকানা:</strong> ${o.address || ""}</p>
+      ${o.note ? `<p><strong>নোট:</strong> ${o.note}</p>` : ""}
+    </div>
+
+    <div class="inv-section">
+      <h4>অর্ডারের আইটেম</h4>
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>আইটেম</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${itemsText.map((it, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${it}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+
+      <div class="inv-totals">
+        <div class="row"><span>Subtotal</span><span>৳${o.subtotal ?? 0}</span></div>
+        <div class="row"><span>Delivery</span><span>${Number(o.delivery) === 0 ? "ফ্রি" : "৳" + (o.delivery ?? 0)}</span></div>
+        <div class="row grand"><span>মোট বিল</span><span>৳${o.total ?? 0}</span></div>
+      </div>
+    </div>
+
+    <div class="inv-footer">
+      📞 Call / WhatsApp: 01882-925179<br>
+      ধন্যবাদ! Spice Valley-এর সাথে থাকার জন্য।
+    </div>
+  `;
+
+  $("invoiceModal").classList.add("show");
+}
+
+$("printInvoiceBtn").onclick = () => {
+  window.print();
+};
+
+$("closeInvoiceBtn").onclick = () => {
+  $("invoiceModal").classList.remove("show");
+};
+
+$("invoiceModal").addEventListener("click", (e) => {
+  if (e.target.id === "invoiceModal") $("invoiceModal").classList.remove("show");
+});
 
 /* Excel/CSV ডাউনলোড */
 $("downloadCsvBtn").onclick = () => {
