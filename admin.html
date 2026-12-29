@@ -13,10 +13,12 @@
   .wrap { max-width:1200px; margin:auto; }
 
   /* লগইন */
-  .login-box { max-width:380px; margin:80px auto; background:#fff; padding:30px; border-radius:18px; box-shadow:0 10px 30px rgba(58,31,20,.12); text-align:center; }
-  .login-box input { width:100%; padding:12px; margin:14px 0; border:1.5px solid #e2d5b8; border-radius:12px; font:400 14px 'Poppins'; background:var(--cream); outline:none; }
+  .login-box { max-width:400px; margin:80px auto; background:#fff; padding:30px; border-radius:18px; box-shadow:0 10px 30px rgba(58,31,20,.12); text-align:center; }
+  .login-box input { width:100%; padding:12px; margin:8px 0; border:1.5px solid #e2d5b8; border-radius:12px; font:400 14px 'Poppins'; background:var(--cream); outline:none; }
+  .login-box input:focus { border-color:var(--gold); }
   .btn { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff; border:none; padding:11px 22px; border-radius:50px; font:600 14px 'Poppins'; cursor:pointer; transition:.2s; }
   .btn:hover { opacity:.92; }
+  .btn:disabled { opacity:.6; cursor:not-allowed; }
   .btn-outline { background:#fff; color:var(--brown); border:2px solid var(--brown); }
   .btn-danger { background:var(--red); color:#fff; border:none; }
   .btn-green { background:var(--green); color:#fff; border:none; }
@@ -66,15 +68,12 @@
     border-radius: 16px; padding: 26px; position: relative;
     box-shadow: 0 20px 50px rgba(0,0,0,.45);
   }
-  .invoice-top-actions {
-    display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px;
-  }
+  .invoice-top-actions { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px; }
 
-  /* রিসিটের ভেতরের ডিজাইন */
   #invoiceBox { color: #222; font-family: 'Poppins', sans-serif; }
   .inv-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #3a1f14; padding-bottom: 12px; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
   .inv-brand { display: flex; align-items: center; gap: 10px; }
-    .inv-brand img { height: 90px; width: auto; mix-blend-mode: multiply; }
+  .inv-brand img { height: 90px; width: auto; mix-blend-mode: multiply; }
   .inv-brand h2 { font-family: 'Playfair Display', serif; color: #3a1f14; font-size: 22px; margin: 0; }
   .inv-brand small { color: #a87a17; font-size: 11px; font-weight: 600; letter-spacing: 1px; }
   .inv-meta { text-align: right; font-size: 12px; color: #555; }
@@ -90,57 +89,25 @@
   .inv-totals .row.grand { border-top: 2px solid #3a1f14; margin-top: 4px; padding-top: 6px; font-weight: 700; font-size: 15px; color: #b5241c; }
   .inv-footer { margin-top: 18px; text-align: center; font-size: 12px; color: #666; border-top: 1px dashed #d9c9a5; padding-top: 10px; }
 
- 
-    /* প্রিন্টের সময় শুধু ইনভয়েস প্রিন্ট হবে */
+  /* প্রিন্টের সময় শুধু ইনভয়েস প্রিন্ট হবে */
   @media print {
-    body > *:not(#invoiceModal) {
-      display: none !important;
-    }
-
-    #invoiceModal {
-      display: block !important;
-      position: static !important;
-      inset: auto !important;
-      background: none !important;
-      padding: 0 !important;
-      backdrop-filter: none !important;
-    }
-
-    #invoiceModal .invoice-card {
-      display: block !important;
-      width: 100% !important;
-      max-height: none !important;
-      overflow: visible !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-      border-radius: 0 !important;
-      position: static !important;
-    }
-
-    #invoiceModal .invoice-top-actions {
-      display: none !important;
-    }
-
-    #invoiceBox {
-      display: block !important;
-      position: static !important;
-      width: 100% !important;
-      padding: 0 !important;
-    }
-
-    @page {
-      margin: 12mm;
-    }
+    body > *:not(#invoiceModal) { display: none !important; }
+    #invoiceModal { display: block !important; position: static !important; inset: auto !important; background: none !important; padding: 0 !important; backdrop-filter: none !important; }
+    #invoiceModal .invoice-card { display: block !important; width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; position: static !important; }
+    #invoiceModal .invoice-top-actions { display: none !important; }
+    #invoiceBox { display: block !important; position: static !important; width: 100% !important; padding: 0 !important; }
+    @page { margin: 12mm; }
   }
 </style>
 </head>
 <body>
 
-<!-- লগইন ভিউ -->
+<!-- লগইন ভিউ (Supabase Auth) -->
 <div class="login-box" id="loginView">
   <h1>🔐 Admin Panel</h1>
   <p style="font-size:13px;color:#8a7a6e;margin-top:6px;">Spice Valley ম্যানেজমেন্ট</p>
-  <input type="password" id="adminPass" placeholder="পাসওয়ার্ড দিন">
+  <input type="email" id="adminEmail" placeholder="অ্যাডমিন ইমেইল" autocomplete="username">
+  <input type="password" id="adminPass" placeholder="পাসওয়ার্ড" autocomplete="current-password">
   <button class="btn" style="width:100%;" id="loginBtn">লগইন করুন</button>
   <p id="loginMsg" style="color:var(--red);font-size:12.5px;margin-top:10px;"></p>
 </div>
@@ -149,7 +116,10 @@
 <div class="wrap" id="panelView" hidden>
   <div class="topbar">
     <h1>📦 Spice Valley Admin</h1>
-    <button class="btn btn-outline btn-small" id="logoutBtn">লগআউট</button>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span style="font-size:12.5px;color:#8a7a6e;" id="adminEmailShow"></span>
+      <button class="btn btn-outline btn-small" id="logoutBtn">লগআউট</button>
+    </div>
   </div>
 
   <div class="tabs">
@@ -231,7 +201,7 @@
   </div>
 </div>
 
-<!-- Supabase CDN & Connection -->
+<!-- Supabase CDN -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://dbuswqdjmtbiogtyhhvd.supabase.co";
@@ -240,38 +210,86 @@
 </script>
 
 <script>
-const ADMIN_PASSWORD = "farhan123";
 const $ = (id) => document.getElementById(id);
 
 let productsCache = [];
 let ordersCache = [];
-let loggedIn = localStorage.getItem("sv_admin_logged") === "1";
+let currentAdmin = null;
 
-/* লগইন চেক */
-if (loggedIn) {
-  $("loginView").hidden = true;
-  $("panelView").hidden = false;
-  loadProducts();
+/* ============ ADMIN AUTH (Supabase Auth) ============ */
+async function checkAdminSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return false;
+
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return false;
+
+  const role = user.app_metadata?.role;
+  if (role !== "admin") {
+    await sb.auth.signOut();
+    $("loginMsg").textContent = "এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই";
+    return false;
+  }
+
+  currentAdmin = user;
+  return true;
 }
 
-$("loginBtn").onclick = () => {
-  if ($("adminPass").value === ADMIN_PASSWORD) {
-    loggedIn = true;
-    localStorage.setItem("sv_admin_logged", "1");
-    $("loginMsg").textContent = "";
+async function showPanelIfAdmin() {
+  if (await checkAdminSession()) {
     $("loginView").hidden = true;
     $("panelView").hidden = false;
+    $("adminEmailShow").textContent = currentAdmin.email || "";
     loadProducts();
   } else {
-    $("loginMsg").textContent = "পাসওয়ার্ড ভুল";
+    $("panelView").hidden = true;
+    $("loginView").hidden = false;
   }
+}
+
+showPanelIfAdmin();
+
+$("loginBtn").onclick = async () => {
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPass").value;
+
+  if (!email || !password) {
+    $("loginMsg").textContent = "ইমেইল ও পাসওয়ার্ড দিন";
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginMsg").textContent = "লগইন হচ্ছে...";
+
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    $("loginMsg").textContent = "ইমেইল বা পাসওয়ার্ড ভুল";
+    $("loginBtn").disabled = false;
+    return;
+  }
+
+  $("loginBtn").disabled = false;
+  $("adminPass").value = "";
+
+  if (!(await checkAdminSession())) {
+    $("loginMsg").textContent = "এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই";
+    return;
+  }
+
+  $("loginMsg").textContent = "";
+  $("loginView").hidden = true;
+  $("panelView").hidden = false;
+  $("adminEmailShow").textContent = currentAdmin.email || "";
+  loadProducts();
 };
 
-$("logoutBtn").onclick = () => {
-  localStorage.removeItem("sv_admin_logged");
-  loggedIn = false;
+$("logoutBtn").onclick = async () => {
+  await sb.auth.signOut();
+  currentAdmin = null;
   $("panelView").hidden = true;
   $("loginView").hidden = false;
+  $("adminEmail").value = "";
   $("adminPass").value = "";
 };
 
@@ -520,7 +538,6 @@ function showInvoice(id) {
   const o = ordersCache.find(x => String(x.id) === String(id));
   if (!o) return;
 
-  // আইটেম স্ট্রিংকে লিস্ট আকারে দেখানো
   const itemsText = (o.items || "").split(",").map(x => x.trim()).filter(Boolean);
 
   $("invoiceBox").innerHTML = `
