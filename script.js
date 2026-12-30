@@ -767,14 +767,17 @@ $("editProfileBtn")?.addEventListener("click", () => {
   }
 });
 
-/* ============ MY ORDERS (কাস্টমারের অর্ডার ও OTP) ============ */
+
+
 let myOrdersCache = [];
+let showAllMyOrders = false;
 
 async function loadMyOrders() {
   const box = $("myOrdersList");
   if (!box || !currentUser) return;
 
   box.innerHTML = "লোড হচ্ছে...";
+  showAllMyOrders = false; // নতুন করে খুললে সবসময় ৩টা দেখাবে
 
   const { data, error } = await sb
     .from("orders")
@@ -788,13 +791,21 @@ async function loadMyOrders() {
   }
 
   myOrdersCache = data || [];
+  renderMyOrdersList();
+}
+
+function renderMyOrdersList() {
+  const box = $("myOrdersList");
+  if (!box) return;
 
   if (!myOrdersCache.length) {
     box.innerHTML = `<p style="color:#8a7a6e;font-size:13px;">আপনার কোনো অর্ডার নেই।</p>`;
     return;
   }
 
-  box.innerHTML = myOrdersCache.map(o => `
+  const visibleOrders = showAllMyOrders ? myOrdersCache : myOrdersCache.slice(0, 3);
+
+  let html = visibleOrders.map(o => `
     <div class="my-order-item">
       <div class="my-order-top">
         <span class="my-order-id">${o.order_id}</span>
@@ -814,6 +825,25 @@ async function loadMyOrders() {
       </div>
     </div>
   `).join("");
+
+  // যদি ৩টার বেশি অর্ডার থাকে, "আরও দেখুন" বাটন দেখাবে
+  if (myOrdersCache.length > 3) {
+    const remaining = myOrdersCache.length - 3;
+    html += `
+      <div style="text-align:center; margin-top:6px;">
+        <button type="button" class="my-order-inv-btn" onclick="toggleMyOrders()">
+          ${showAllMyOrders ? "কম দেখুন ▲" : `আরও দেখুন (আরও ${remaining} টি) ▼`}
+        </button>
+      </div>
+    `;
+  }
+
+  box.innerHTML = html;
+}
+
+function toggleMyOrders() {
+  showAllMyOrders = !showAllMyOrders;
+  renderMyOrdersList();
 }
 
 /* ============ কাস্টমার ইনভয়েস ============ */
