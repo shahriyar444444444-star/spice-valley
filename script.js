@@ -425,38 +425,67 @@ $("orderForm")?.addEventListener("submit", async (e) => {
     const { error: orderErr } = await sb.from("orders").insert([orderData]);
     if (orderErr) throw orderErr;
 
-    const { data: cust, error: custErr } = await sb
+    // const { data: cust, error: custErr } = await sb
+    //   .from("customers")
+    //   .select("*")
+    //   .eq("phone", orderData.phone)
+    //   .maybeSingle();
+
+    // if (custErr) throw custErr;
+
+    // if (cust) {
+    //   const { error: upErr } = await sb.from("customers").update({
+    //     name: orderData.name,
+    //     district: orderData.district,
+    //     address: orderData.address,
+    //     total_orders: (cust.total_orders || 0) + 1,
+    //     total_spent: Number(cust.total_spent || 0) + Number(orderData.total),
+    //     last_order_date: orderData.date,
+    //     last_order_id: orderId
+    //   }).eq("phone", orderData.phone);
+    //   if (upErr) throw upErr;
+    // } else {
+    //   const { error: inErr } = await sb.from("customers").insert([{
+    //     phone: orderData.phone,
+    //     name: orderData.name,
+    //     district: orderData.district,
+    //     address: orderData.address,
+    //     total_orders: 1,
+    //     total_spent: Number(orderData.total),
+    //     last_order_date: orderData.date,
+    //     last_order_id: orderId
+    //   }]);
+    //   if (inErr) throw inErr;
+    // }
+
+
+        // কাস্টমার আগে আছে কিনা চেক
+    const { data: cust } = await sb
       .from("customers")
-      .select("*")
+      .select("total_orders, total_spent")
       .eq("phone", orderData.phone)
       .maybeSingle();
 
+    const newOrders = (cust?.total_orders || 0) + 1;
+    const newSpent = Number(cust?.total_spent || 0) + Number(orderData.total);
+
+    // upsert: না থাকলে insert, থাকলে update
+    const { error: custErr } = await sb.from("customers").upsert({
+      phone: orderData.phone,
+      name: orderData.name,
+      district: orderData.district,
+      address: orderData.address,
+      total_orders: newOrders,
+      total_spent: newSpent,
+      last_order_date: orderData.date,
+      last_order_id: orderId
+    }, { onConflict: "phone" });
+
     if (custErr) throw custErr;
 
-    if (cust) {
-      const { error: upErr } = await sb.from("customers").update({
-        name: orderData.name,
-        district: orderData.district,
-        address: orderData.address,
-        total_orders: (cust.total_orders || 0) + 1,
-        total_spent: Number(cust.total_spent || 0) + Number(orderData.total),
-        last_order_date: orderData.date,
-        last_order_id: orderId
-      }).eq("phone", orderData.phone);
-      if (upErr) throw upErr;
-    } else {
-      const { error: inErr } = await sb.from("customers").insert([{
-        phone: orderData.phone,
-        name: orderData.name,
-        district: orderData.district,
-        address: orderData.address,
-        total_orders: 1,
-        total_spent: Number(orderData.total),
-        last_order_date: orderData.date,
-        last_order_id: orderId
-      }]);
-      if (inErr) throw inErr;
-    }
+
+
+
 
     $("orderIdShow").textContent = orderId;
     $("formView").hidden = true;
