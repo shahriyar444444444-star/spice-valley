@@ -425,40 +425,6 @@ $("orderForm")?.addEventListener("submit", async (e) => {
     const { error: orderErr } = await sb.from("orders").insert([orderData]);
     if (orderErr) throw orderErr;
 
-    // const { data: cust, error: custErr } = await sb
-    //   .from("customers")
-    //   .select("*")
-    //   .eq("phone", orderData.phone)
-    //   .maybeSingle();
-
-    // if (custErr) throw custErr;
-
-    // if (cust) {
-    //   const { error: upErr } = await sb.from("customers").update({
-    //     name: orderData.name,
-    //     district: orderData.district,
-    //     address: orderData.address,
-    //     total_orders: (cust.total_orders || 0) + 1,
-    //     total_spent: Number(cust.total_spent || 0) + Number(orderData.total),
-    //     last_order_date: orderData.date,
-    //     last_order_id: orderId
-    //   }).eq("phone", orderData.phone);
-    //   if (upErr) throw upErr;
-    // } else {
-    //   const { error: inErr } = await sb.from("customers").insert([{
-    //     phone: orderData.phone,
-    //     name: orderData.name,
-    //     district: orderData.district,
-    //     address: orderData.address,
-    //     total_orders: 1,
-    //     total_spent: Number(orderData.total),
-    //     last_order_date: orderData.date,
-    //     last_order_id: orderId
-    //   }]);
-    //   if (inErr) throw inErr;
-    // }
-
-
         // কাস্টমার আগে আছে কিনা চেক
     const { data: cust } = await sb
       .from("customers")
@@ -532,6 +498,16 @@ function setupDistrictSearch(wrapId, searchId, listId, hiddenId) {
   let current = hidden.value || "";
   let isOpen = false;
 
+  // Capital/small যেকোনোভাবে লেখা জেলাকে আসল নামে বদলায়
+  function normalizeDistrict(val) {
+    if (!val) return "";
+    const q = val.trim().toLowerCase();
+    const exact = districts.find(d => d.toLowerCase() === q);
+    if (exact) return exact;
+    const matches = districts.filter(d => d.toLowerCase().includes(q));
+    return matches.length === 1 ? matches[0] : "";
+  }
+
   function render(filter = "") {
     const q = filter.trim().toLowerCase();
     const matches = districts.filter(d => d.toLowerCase().includes(q));
@@ -549,7 +525,6 @@ function setupDistrictSearch(wrapId, searchId, listId, hiddenId) {
     isOpen = true;
     list.classList.add("show");
     render(search.value === hidden.value ? "" : search.value);
-    search.focus();
   }
 
   function close() {
@@ -558,34 +533,83 @@ function setupDistrictSearch(wrapId, searchId, listId, hiddenId) {
     list.classList.remove("show");
   }
 
+  function selectDistrict(val) {
+    current = val;
+    search.value = val;
+    hidden.value = val;
+    close();
+    search.blur();
+  }
+
   search.addEventListener("click", (e) => {
     e.stopPropagation();
     if (!isOpen) open();
   });
 
+  search.addEventListener("focus", () => {
+    if (!isOpen) open();
+  });
+
   search.addEventListener("input", () => {
+    const val = search.value;
     hidden.value = "";
     current = "";
+
+    // ক্যাপিটালে লিখলেও জেলা মিলে গেলে সাথে সাথে সেট হয়ে যাবে
+    const exact = normalizeDistrict(val);
+    if (exact) {
+      hidden.value = exact;
+      current = exact;
+    }
+
     if (!isOpen) open();
-    render(search.value);
+    render(val);
   });
 
-  list.addEventListener("click", (e) => {
+  // ইনপুট থেকে বের হলে বা Enter চাপলে অটো সিলেক্ট/বন্ধ
+  search.addEventListener("blur", () => {
+    setTimeout(() => {
+      if (!isOpen) return;
+      const matched = normalizeDistrict(search.value);
+      if (matched) selectDistrict(matched);
+      else if (hidden.value) search.value = hidden.value;
+      else close();
+    }, 150);
+  });
+
+  search.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      close();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const matched = normalizeDistrict(search.value);
+      if (matched) selectDistrict(matched);
+      else close();
+    }
+  });
+
+  // জেলার ওপর ট্যাপ/ক্লিক করলেই সাথে সাথে সিলেক্ট ও লিস্ট বন্ধ
+  const pickItem = (e) => {
+    if (!isOpen) return;
     const item = e.target.closest("[data-value]");
     if (!item) return;
-    current = item.dataset.value;
-    search.value = current;
-    hidden.value = current;
-    close();
-  });
+    e.preventDefault();
+    e.stopPropagation();
+    selectDistrict(item.dataset.value);
+  };
 
+  list.addEventListener("mousedown", pickItem);
+  list.addEventListener("touchstart", pickItem, { passive: false });
+  list.addEventListener("click", pickItem);
+
+  // বাইরে ক্লিক/ট্যাপ করলেও বন্ধ হবে
   document.addEventListener("click", (e) => {
     if (!wrap.contains(e.target)) close();
   });
 
-  search.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") close();
-  });
+  document.addEventListener("touchstart", (e) => {
+    if (!wrap.contains(e.target)) close();
+  }, { passive: true });
 }
 
 /* ============ USER ACCOUNT SYSTEM ============ */

@@ -2197,3 +2197,17 @@ form textarea:focus {
     margin: 12mm;
   }
 }
+
+
+
+
+
+/* ================= জেলা লিস্ট টাচ/ক্লিক ফিক্স ================= */
+.district-list {
+  z-index: 200 !important;
+}
+
+.district-list div {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
