@@ -300,6 +300,34 @@
                     <button type="button" class="btn btn-primary full" id="logoutBtn">লগআউট</button>
                 </div>
             </div>
+            <!-- প্রোফাইল এডিট ভিউ -->
+            <div id="editProfileView" hidden>
+                <h3>প্রোফাইল এডিট করুন</h3>
+                <p class="muted">আপনার তথ্য পরিবর্তন করে সেভ করুন</p>
+                <form id="editProfileForm">
+                    <label>আপনার নাম
+                        <input type="text" id="editName" required>
+                    </label>
+                    <label>মোবাইল নাম্বার
+                        <input type="tel" id="editPhone" readonly style="opacity:.65;cursor:not-allowed;">
+                    </label>
+                    <label>জেলা
+                        <div class="district-wrap" id="editDistrictWrap">
+                            <input type="text" id="editDistrictSearch" placeholder="জেলা খুঁজুন..." autocomplete="off">
+                            <div class="district-list" id="editDistrictList"></div>
+                        </div>
+                        <input type="hidden" id="editDistrict">
+                    </label>
+                    <label>সম্পূর্ণ ঠিকানা
+                        <textarea id="editAddress" required rows="2"></textarea>
+                    </label>
+                    <div style="display:flex; gap:10px; margin-top:6px;">
+                        <button type="submit" class="btn btn-primary full" id="saveProfileBtn">সেভ করুন</button>
+                        <button type="button" class="btn btn-outline full" id="cancelEditProfileBtn">বাতিল</button>
+                    </div>
+                    <p id="editProfileMsg" style="font-size:12.5px;margin-top:8px;color:var(--red);"></p>
+                </form>
+            </div>
         </div>
     </div>
 

@@ -625,6 +625,7 @@ function updateAccountBtn() {
 }
 
 function renderAccountView() {
+  if ($("editProfileView")) $("editProfileView").hidden = true;
   if (currentUser) {
     $("authView").hidden = true;
     $("profileView").hidden = false;
@@ -760,11 +761,64 @@ $("logoutBtn")?.addEventListener("click", () => {
 });
 
 $("editProfileBtn")?.addEventListener("click", () => {
-  $("accountModal").classList.remove("show");
-  if (!$("modal").classList.contains("show")) {
-    directOrder = null;
-    openCheckoutModal(calcCartTotals().total);
+  if (!currentUser) return;
+  $("profileView").hidden = true;
+  $("editProfileView").hidden = false;
+  $("editName").value = currentUser.name || "";
+  $("editPhone").value = currentUser.phone || "";
+  $("editAddress").value = currentUser.address || "";
+  $("editDistrictSearch").value = currentUser.district || "";
+  $("editDistrict").value = currentUser.district || "";
+  $("editProfileMsg").textContent = "";
+});
+
+$("cancelEditProfileBtn")?.addEventListener("click", () => {
+  $("editProfileView").hidden = true;
+  $("profileView").hidden = false;
+});
+
+$("editProfileForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!currentUser) return;
+
+  const name = $("editName").value.trim();
+  const district = $("editDistrict").value.trim();
+  const address = $("editAddress").value.trim();
+
+  if (!name || !district || !address) {
+    $("editProfileMsg").textContent = "নাম, জেলা ও ঠিকানা দিন";
+    return;
   }
+
+  const btn = $("saveProfileBtn");
+  btn.disabled = true;
+  btn.textContent = "সেভ হচ্ছে...";
+  $("editProfileMsg").textContent = "";
+
+  try {
+    const { error } = await sb
+      .from("users")
+      .update({ name, district, address })
+      .eq("phone", currentUser.phone);
+
+    if (error) throw error;
+
+    currentUser.name = name;
+    currentUser.district = district;
+    currentUser.address = address;
+    localStorage.setItem("sv_user", JSON.stringify(currentUser));
+
+    updateAccountBtn();
+    renderAccountView();
+    $("editProfileView").hidden = true;
+    $("profileView").hidden = false;
+    showToast("✅ প্রোফাইল আপডেট হয়েছে");
+  } catch (err) {
+    console.error(err);
+    $("editProfileMsg").textContent = "সমস্যা হয়েছে: " + (err.message || "আবার চেষ্টা করুন");
+  }
+  btn.disabled = false;
+  btn.textContent = "সেভ করুন";
 });
 
 
@@ -974,6 +1028,7 @@ async function loadProducts() {
   renderCart();
   setupDistrictSearch("districtWrap", "districtSearch", "districtList", "district");
   setupDistrictSearch("authDistrictWrap", "authDistrictSearch", "authDistrictList", "authDistrict");
+  setupDistrictSearch("editDistrictWrap", "editDistrictSearch", "editDistrictList", "editDistrict");
   updateAccountBtn();
 }
 
