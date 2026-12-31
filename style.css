@@ -2218,3 +2218,88 @@ form textarea:focus {
 
 
 
+/* ================= FB / Instagram In-App Browser Notice ================= */
+.inapp-notice {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 10, 5, 0.78);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.inapp-notice.show {
+  display: flex;
+}
+
+.inapp-card {
+  background: var(--cream, #fbf6ec);
+  border: 1.5px solid var(--gold, #c9972b);
+  border-radius: 20px;
+  padding: 24px 20px;
+  width: min(400px, 100%);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+
+.inapp-card .inapp-logo {
+  height: 64px;
+  margin: 0 auto 10px;
+  mix-blend-mode: multiply;
+}
+
+.inapp-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--brown, #3a1f14);
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.inapp-card p {
+  font-size: 13.5px;
+  color: #4a3b33;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.inapp-card .inapp-tip {
+  background: #fff;
+  border: 1px dashed var(--gold, #c9972b);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--brown, #3a1f14);
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.inapp-open-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold, #c9972b), var(--gold-dark, #a87a17));
+  color: #fff;
+  font: 600 15px 'Poppins', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(201, 151, 43, 0.4);
+  margin-bottom: 10px;
+}
+
+.inapp-open-btn:active {
+  transform: scale(0.98);
+}
+
+.inapp-skip-btn {
+  background: none;
+  border: none;
+  color: #8a7a6e;
+  font: 500 12.5px 'Poppins', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
+}
