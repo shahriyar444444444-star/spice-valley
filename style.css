@@ -2215,3 +2215,14 @@ form textarea:focus {
 
 
 
+/* ইনস্টাগ্রাম আইকন (থিম ম্যাচ) */
+.social-icon.ig {
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+.social-icon.ig:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(181, 36, 28, 0.4);
+}
